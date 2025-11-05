@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PSYCHEDELIC CHAOS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            background: #000;
+            font-family: Arial, sans-serif;
+            perspective: 1000px;
+        }
+
+        .text-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .text-spam {
+            position: absolute;
+            font-size: 3rem;
+            font-weight: bold;
+            opacity: 0.7;
+            animation: spin 3s infinite linear, pulse 2s infinite;
+            text-shadow: 
+                0 0 10px #ff00ff,
+                0 0 20px #00ffff,
+                0 0 30px #ffff00;
+            mix-blend-mode: screen;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg) scale(1); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .floating-images {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .image-sprite {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            filter: brightness(1.2) saturate(1.5);
+            opacity: 0.8;
+            mix-blend-mode: screen;
+            border: 2px solid #ff00ff;
+            background: #222;
+        }
+
+        .sprite-0 { animation: bounce-0 4s infinite ease-in-out; }
+        .sprite-1 { animation: bounce-1 5s infinite ease-in-out; }
+        .sprite-2 { animation: bounce-2 6s infinite ease-in-out; }
+        .sprite-3 { animation: bounce-3 4.5s infinite ease-in-out; }
+        .sprite-4 { animation: bounce-4 5.5s infinite ease-in-out; }
+        .sprite-5 { animation: bounce-5 7s infinite ease-in-out; }
+        .sprite-6 { animation: bounce-6 3.5s infinite ease-in-out; }
+
+        @keyframes bounce-0 {
+            0% { left: 10%; top: 20%; transform: scale(1) rotate(0deg); }
+            25% { left: 80%; top: 10%; transform: scale(1.5) rotate(90deg); }
+            50% { left: 60%; top: 70%; transform: scale(0.8) rotate(180deg); }
+            75% { left: 20%; top: 50%; transform: scale(1.2) rotate(270deg); }
+            100% { left: 10%; top: 20%; transform: scale(1) rotate(360deg); }
+        }
+
+        @keyframes bounce-1 {
+            0% { right: 15%; bottom: 30%; transform: scale(1) rotate(0deg); }
+            25% { right: 70%; bottom: 80%; transform: scale(1.3) rotate(90deg); }
+            50% { right: 40%; bottom: 10%; transform: scale(0.9) rotate(180deg); }
+            75% { right: 5%; bottom: 60%; transform: scale(1.4) rotate(270deg); }
+            100% { right: 15%; bottom: 30%; transform: scale(1) rotate(360deg); }
+        }
+
+        @keyframes bounce-2 {
+            0% { left: 50%; top: 50%; transform: scale(1.2) rotate(0deg); }
+            25% { left: 10%; top: 30%; transform: scale(0.8) rotate(90deg); }
+            50% { left: 70%; top: 80%; transform: scale(1.5) rotate(180deg); }
+            75% { left: 40%; top: 20%; transform: scale(1) rotate(270deg); }
+            100% { left: 50%; top: 50%; transform: scale(1.2) rotate(360deg); }
+        }
+
+        @keyframes bounce-3 {
+            0% { right: 25%; top: 40%; transform: scale(0.9) rotate(0deg); }
+            25% { right: 5%; top: 70%; transform: scale(1.4) rotate(90deg); }
+            50% { right: 60%; top: 15%; transform: scale(1.1) rotate(180deg); }
+            75% { right: 80%; top: 75%; transform: scale(1.3) rotate(270deg); }
+            100% { right: 25%; top: 40%; transform: scale(0.9) rotate(360deg); }
+        }
+
+        @keyframes bounce-4 {
+            0% { left: 30%; bottom: 20%; transform: scale(1.1) rotate(0deg); }
+            25% { left: 75%; bottom: 70%; transform: scale(0.85) rotate(90deg); }
+            50% { left: 15%; bottom: 50%; transform: scale(1.35) rotate(180deg); }
+            75% { left: 65%; bottom: 10%; transform: scale(1.05) rotate(270deg); }
+            100% { left: 30%; bottom: 20%; transform: scale(1.1) rotate(360deg); }
+        }
+
+        @keyframes bounce-5 {
+            0% { right: 40%; bottom: 60%; transform: scale(1.25) rotate(0deg); }
+            25% { right: 10%; bottom: 20%; transform: scale(0.95) rotate(90deg); }
+            50% { right: 70%; bottom: 80%; transform: scale(1.2) rotate(180deg); }
+            75% { right: 30%; bottom: 40%; transform: scale(1.15) rotate(270deg); }
+            100% { right: 40%; bottom: 60%; transform: scale(1.25) rotate(360deg); }
+        }
+
+        @keyframes bounce-6 {
+            0% { left: 60%; top: 15%; transform: scale(1) rotate(0deg); }
+            25% { left: 25%; top: 75%; transform: scale(1.4) rotate(90deg); }
+            50% { left: 80%; top: 40%; transform: scale(0.9) rotate(180deg); }
+            75% { left: 45%; top: 65%; transform: scale(1.25) rotate(270deg); }
+            100% { left: 60%; top: 15%; transform: scale(1) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-images" id="imageContainer"></div>
+    <div class="text-layer" id="textLayer"></div>
+
+    <script>
+        const images = [
+            'https://st2.depositphotos.com/2646679/10670/i/950/depositphotos_106706552-stock-photo-stiff-pony-penis-erection-with.jpg',
+            'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8PYwE3udqjsBOH7R6OqkJXzwi9BGGZZ3IMg&s',
+            'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9XqJJVU3lXIM328SL-Eu3SC_loBQyCF6XBA&s',
+            'https://i.natgeofe.com/n/05b1dd15-7762-460d-84e8-af45f1762111/42-56228876.jpg',
+            'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNMmGWUoWGlOEJWkfy2h9L4QeDQWxMS8CA1A&s',
+            'https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/65e9/live/8262b330-8f1f-11f0-9cf6-cbf3e73ce2b9.jpg',
+            'https://static01.nyt.com/images/2021/12/01/nyregion/01maxwell-trial-epstein-suicide01/merlin_184952091_a2fbdaef-ea7c-41e3-b512-3cd3f16d0f58-articleLarge.jpg?quality=75&auto=webp&disable=upscale'
+        ];
+
+        const imageContainer = document.getElementById('imageContainer');
+        const textLayer = document.getElementById('textLayer');
+
+        // Add floating images
+        images.forEach((src, i) => {
+            const img = document.createElement('img');
+            img.src = src;
+            img.className = `image-sprite sprite-${i}`;
+            img.onerror = () => {
+                img.style.backgroundColor = '#444';
+                img.textContent = '❌';
+            };
+            img.onload = () => {
+                img.style.border = '2px solid #00ff00';
+            };
+            imageContainer.appendChild(img);
+        });
+
+        // Create spam text
+        for (let i = 0; i < 80; i++) {
+            const span = document.createElement('span');
+            span.className = 'text-spam';
+            span.textContent = 'WHAT IS THIS DIDDY BLUD DOING';
+            
+            const colors = ['#ff00ff', '#00ffff', '#ffff00', '#ff00aa', '#00ff00'];
+            span.style.color = colors[Math.floor(Math.random() * colors.length)];
+            
+            const randomDelay = Math.random() * 3;
+            span.style.animationDelay = randomDelay + 's';
+            
+            const size = Math.random() * 3 + 1;
+            span.style.fontSize = (size * 2) + 'rem';
+            
+            span.style.left = Math.random() * 100 + '%';
+            span.style.top = Math.random() * 100 + '%';
+            
+            textLayer.appendChild(span);
+        }
+    </script>
+</body>
+</html>
